@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 286" role="img" aria-labelledby="title">
+<title id="title">Concept diagram of three SME shipments sharing one truck</title>
+<defs>
+ <radialGradient id="light"><stop stop-color="#095846"/><stop offset="1" stop-color="#052722"/></radialGradient>
+ <pattern id="dots" width="18" height="18" patternUnits="userSpaceOnUse"><circle cx="5" cy="5" r="1" fill="#92ffd1" opacity=".2"/></pattern>
+ <g id="parcel" stroke="#aaffd8" stroke-width="2" stroke-linejoin="round">
+  <path d="M-19 -10 0 -20 19 -10V11L0 21 -19 11Z" fill="#116353"/>
+  <path d="M-19 -10 0 0 19 -10M0 0V21M-10 -15 9 -5V3" fill="none"/>
+ </g>
+ <g id="wheel"><circle r="14" fill="#062c27" stroke="#dafff0" stroke-width="4"/><circle r="4" fill="#42e4aa"/></g>
+</defs>
+<path fill="url(#light)" d="M0 0h480v286H0z"/><path fill="url(#dots)" d="M0 0h480v286H0z"/>
+<g fill="none" stroke="#65efba" stroke-width="3">
+ <path d="M90 68H119C166 68 154 139 208 139H240M90 210H119C166 210 154 139 208 139M90 139H208"/>
+ <circle cx="208" cy="139" r="7" fill="#072c22"/><path d="m233 132 7 7-7 7"/>
+</g>
+<use href="#parcel" x="59" y="68"/><use href="#parcel" x="59" y="139"/><use href="#parcel" x="59" y="210"/>
+<path d="M240 197H455" stroke="#73b39e" stroke-width="2"/>
+<g stroke="#dafff0" stroke-linejoin="round" stroke-width="4">
+ <rect x="257" y="91" width="119" height="84" rx="5" fill="#087053"/>
+ <path d="M376 112H413L437 146V175H376Z" fill="#39c892"/>
+ <path d="M390 122H408L424 145H390Z" fill="#052722" stroke="none"/>
+</g>
+<path d="M275 113H351M275 126H338M275 139H325" stroke="#72eeba" stroke-width="5"/>
+<use href="#wheel" x="288" y="181"/><use href="#wheel" x="407" y="181"/>
+<text x="240" y="264" fill="#b8f6dc" font-family="Arial,sans-serif" font-size="15" font-weight="bold" text-anchor="middle" letter-spacing="2">CONCEPT  /  ONE SHARED TRIP</text>
+</svg>
