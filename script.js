@@ -22,7 +22,7 @@ document.addEventListener("DOMContentLoaded", () => {
   const note = document.getElementById("contact-note");
   if (emailLink && email) {
     emailLink.href = `mailto:${email}?subject=${encodeURIComponent("Project enquiry for Indev Technologies")}`;
-    if (note) note.textContent = `Email: ${email} · Confirm this mailbox is active before launch.`;
+    if (note) note.textContent = `Email: ${email}`;
   }
 
   const year = document.getElementById("year");
@@ -112,4 +112,12 @@ document.addEventListener("DOMContentLoaded", () => {
       if (e.target === resumeModal) resumeModal.close();
     });
   }
+});
+document.addEventListener('DOMContentLoaded',()=>{
+ const videos=document.querySelectorAll('#films video');
+ videos.forEach(v=>v.onplay=()=>videos.forEach(other=>{if(other!==v)other.pause()}));
+ if(Date.now()>=Date.parse('2027-01-01T00:00:00+02:00')){
+ document.querySelectorAll('.season').forEach(e=>e.remove());
+ document.querySelector('.offer').style.display='block';
+ }
 });
