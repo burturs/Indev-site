@@ -1,6 +1,6 @@
 window.INDEV_CONFIG = window.INDEV_CONFIG || {
   // Confirm this mailbox exists or change it before launch.
-  contactEmail: "hello@indevtech.co.za"
+  contactEmail: "ntulib203@gmail.com"
 };
 
 document.addEventListener("DOMContentLoaded", () => {

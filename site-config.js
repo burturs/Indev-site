@@ -1,1 +1,1 @@
-window.INDEV_CONFIG = { contactEmail: "hello@indevtech.co.za" };
+window.INDEV_CONFIG = { contactEmail: "ntulib203@gmail.com" };
