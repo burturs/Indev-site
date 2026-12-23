@@ -1,0 +1,72 @@
+<!doctype html><html lang=en-ZA><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>Build Your Solution | IndevTech</title>
+<style>
+*{box-sizing:border-box}body{margin:0;color:#101f40;background:#f4f7fc;font:16px/1.5 'DM Sans',Arial,sans-serif}header,main{width:min(1160px,92%);margin:auto}header,nav,.row,summary{display:flex;align-items:center;justify-content:space-between;gap:12px}header{padding:24px 0}a{color:#194ed3;text-decoration:none}header a:first-child{font:bold 23px Arial;letter-spacing:-1px}header a:last-child{font-size:14px}h1{font-size:clamp(39px,5vw,70px);line-height:1.04;letter-spacing:-.06em;margin:30px 0 14px}em,b{color:#2159da;font-style:normal}p,small{color:#52627d}main{padding-bottom:100px}.layout{display:grid;grid-template-columns:1fr 350px;gap:32px;margin-top:32px;align-items:start}.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}h2{margin:0 0 18px;font-size:23px;letter-spacing:-.7px}section,details{margin-bottom:24px}label,summary{cursor:pointer}label{display:block;font-weight:600;font-size:15px}.card,details,section.box{border:1px solid #d6dfed;border-radius:16px;background:white;padding:20px;min-width:0}.card:has(:checked){outline:2px solid #285ff2;background:#edf4ff}.card:hover{border-color:#285ff2}.card small{display:block;font-weight:400;margin:8px 0}.card strong{font-size:21px;letter-spacing:-.6px}input,select,textarea,button{font:inherit;accent-color:#205aff}input[type=radio],input[type=checkbox]{width:18px;height:18px;margin:0 8px 0 0;vertical-align:middle}input:not([type=radio],[type=checkbox]),select,textarea{display:block;width:100%;border-radius:9px;padding:12px;background:white;border:1px solid #b5c5de;margin:6px 0 16px;font-weight:400;color:inherit}summary{font-weight:bold}summary:after{content:'+'}details[open]>summary:after{content:'−'}details[open]>summary{margin-bottom:15px}.row{border-top:1px solid #e2e8f1;padding:12px 0}.row b{white-space:nowrap}aside{position:sticky;top:15px;background:radial-gradient(ellipse at 100% 0,#1d49b6,transparent 55%),#081a3a;color:white;padding:26px;border-radius:21px;max-height:94vh;overflow:auto}aside small,aside p,aside a{color:#cedfff}aside strong{font-size:34px;letter-spacing:-1px}aside p{font-size:14px;line-height:1.9;border-block:1px solid #ffffff33;padding:15px 0}button,.cta{cursor:pointer;text-align:center;background:#2159ed;color:white;border:0;display:block;padding:14px;border-radius:10px;font-weight:bold;width:100%;margin:14px 0}button:disabled{opacity:.6}aside .cta{background:#fff;color:#163a99}nav{display:none}#offer{color:#194ed3;font-weight:bold}#status{overflow-wrap:anywhere}del{font-weight:400;color:#64758d}#form{scroll-margin:20px}
+@media(max-width:900px){.layout{display:block}aside{position:static;max-height:none}nav{display:flex;position:fixed;bottom:0;background:#081a3a;color:white;width:100%;padding:14px 4% calc(14px + env(safe-area-inset-bottom));font-size:14px}nav a{color:white;font-weight:bold}#estimate{scroll-margin-bottom:90px}}
+@media(max-width:550px){.grid{grid-template-columns:1fr}.card{padding:15px}.row{font-size:14px}}
+@media print{header,nav,section,details,.cta,aside a{display:none}aside{position:static;max-height:none}aside,aside *{color:black!important;background:white} .layout{display:block}}
+</style>
+<header><a href="/">&lt;/&gt; IndevTech</a><a href="/">← Back to home</a></header>
+<main><h1>Build your <em>solution.</em></h1><p>Your colours, logo placement, typography and styling are included in every build.</p><div id=offer></div>
+<div class=layout><div>
+<section><h2><b>01</b> &nbsp; Choose your project</h2><div class=grid id=plans></div></section>
+<section id=options><h2><b>02</b> &nbsp; Add features</h2><p>Included features and required extras are selected automatically. Untick the parent feature to remove a required extra.</p><div id=extras></div>
+<div class=grid><label>Extra pages · R450 each<input id=pages type=number min=0 max=50 value=0></label><label>Copywriting · R350 per page<input id=copy type=number min=0 max=50 value=0></label></div></section>
+<section class=box id=infra><h2><b>03</b> &nbsp; Hosting and care</h2><label>Hosting<select id=host></select></label><details><summary>Advanced infrastructure</summary><p>Specific requirements need a separate infrastructure quote.</p><div id=specs class=grid></div></details><label>Monthly maintenance<select id=care></select></label><small>All care plans include monitoring and updates. Backups run weekly on Essential and daily on Business and Premium.</small></section>
+<section class=box id=form><h2>Request your quotation</h2><form><label>Name or business<input required maxlength=80 name=client autocomplete=name></label><label>Email address<input type=email required maxlength=150 name=email autocomplete=email></label><label>Project goals, budget or deadline (optional)<textarea name=notes maxlength=600 rows=3></textarea></label><label><input type=checkbox required>I agree to IndevTech using these details to quote and follow up on this project.</label><button id=send>Prepare request</button><div role=status id=status></div><small id=help></small></form></section>
+</div><aside id=estimate><small>● &nbsp; LIVE ESTIMATE &nbsp; / &nbsp; ZAR</small><div aria-live=polite id=totals></div><p id=rows></p><small id=note></small><a class=cta href="#form">Request quotation ↗</a><a href="#" id=print>Print or save as PDF</a></aside></div></main><nav><span id=bar></span><a href="#estimate">Review ↑</a></nav>
+<script type=module>
+import {plans,extras,care,hosts,specs,rand,festive,price} from './pricing.mjs'
+const $=id=>document.getElementById(id), sale=festive(),form=document.querySelector('form')
+if(sale)$('offer').textContent='Christmas offers · Through 31 December 2026  /  Landing page + reel for R1,249'
+const start=Math.max(0,plans.findIndex((_,i)=>String(i)===new URLSearchParams(location.search).get('plan')))
+$('plans').innerHTML=plans.map(([name,c,desc,,p],i)=>`<label class=card><input type=radio name=plan value="${i}" ${i===start?'checked':''}>${name}<small>${desc}</small>${sale&&p?'<del>'+rand(c)+'</del> ':''}<strong>${c?'From '+rand(sale&&p||c):'Free'}</strong></label>`).join('')
+const menu=list=>list.map(([n,c],i)=>'<option value="'+i+'">'+n+(c?' · from '+rand(c)+(q.monthly==='On request'||free?'':'/mo'):c===null?' · on request':'')+'</option>').join('')
+$('host').innerHTML=menu(hosts);$('care').innerHTML=menu(care)
+$('specs').innerHTML=Object.entries(specs).map(([k,v])=>'<label>'+k+'<select>'+menu(v.map(x=>[x]))+'</select></label>').join('')
+$('extras').innerHTML=[['Customer engagement',0,6],['Business tools',6,12],['Online sales',12,20],['Creative services',20,25],['Operations',25,29]].map(([title,a,b])=>'<details><summary>'+title+'</summary>'+extras.slice(a,b).map(([n],j)=>'<label class=row><span><input type=checkbox id=x'+(a+j)+'>'+n+'</span><b id=c'+(a+j)+'></b></label>').join('')+'</details>').join('')
+let data,q,online=false
+function refresh(){
+ const plan=+document.querySelector('[name=plan]:checked').value,free=plan===9
+ $('options').hidden=$('infra').hidden=free
+ const add=[]
+ const need=new Set(plans[plan][3])
+ for(const [parent,child] of [[18,17],[17,6],[8,6],[19,6],[16,12]])if(need.has(parent)||($('x'+parent).disabled?$('x'+parent).dataset.picked==='yes':$('x'+parent).checked))need.add(child)
+ extras.forEach(([name,c,p],i)=>{
+ const x=$('x'+i),inc=plans[plan][3].includes(i)
+ if(x.disabled&&!need.has(i))x.checked=x.dataset.picked==='yes'
+ if(!x.disabled)x.dataset.picked=x.checked?'yes':'no';x.disabled=need.has(i)
+ if(x.disabled)x.checked=true
+ if(!free&&x.checked&&!inc)add.push(i)
+ $('c'+i).textContent=inc?'Included':(x.disabled?'Required +':'+')+rand(sale&&plan===0&&i===24?250:sale&&p||c)
+ })
+ const num=id=>free?0:Math.max(0,Math.min(50,Math.floor(+$(id).value||0)))
+ data={plan,add,host:num('host'),maintenance:num('care'),pages:num('pages'),copy:num('copy'),settings:Array.from(document.querySelectorAll('#specs select'),s=>free?0:+s.value)}
+ q=price(data,sale)
+ $('totals').innerHTML='<br>Once-off from<br><strong>'+q.upfront+'</strong><br>Monthly from '+q.monthly
+ $('bar').textContent=q.upfront+' · '+q.monthly+(q.monthly==='On request'||free?'':'/mo')
+ $('rows').innerText=q.rows.join('\n');$('note').textContent=q.note
+ $('status').replaceChildren()
+}
+document.addEventListener('input',refresh)
+for(const id of ['pages','copy'])$(id).onchange=()=>{$(id).value=data[id]}
+refresh()
+$('print').onclick=e=>{e.preventDefault();window.print()}
+function mode(){
+ $('send').textContent=online?'Email my quotation':'Open my email app ↗'
+ $('help').textContent=online?'We’ll email an itemised estimate and review your scope before confirming a final price.':'Your selections will open as a draft. Tap Send in your email app or contact ntulib203@gmail.com.'
+}
+mode()
+fetch('/api/quote').then(r=>r.json()).then(r=>{online=r.ready===true;mode()}).catch(()=>{})
+form.onsubmit=async e=>{
+ e.preventDefault()
+ const fields=Object.fromEntries(new FormData(form))
+ if(!online){location.href='mailto:ntulib203@gmail.com?subject=IndevTech%20quotation&body='+encodeURIComponent([fields.client,fields.email,fields.notes,q.text].join('\n'));return}
+ $('send').disabled=true
+ try{
+ const r=await fetch('/api/quote',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({...fields,...data,display:q.text})})
+ if(!r.ok||!(await r.json()).ok)throw Error()
+ $('status').textContent='Quotation accepted for delivery to '+fields.email+'. Check your inbox and spam folder.'
+ }catch{online=false;mode();$('status').textContent='Delivery could not be confirmed. Use the email option above or refresh to retry.'}
+ finally{$('send').disabled=false}
+}
+</script></html>

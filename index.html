@@ -27,11 +27,11 @@
       <button class="menu-toggle" aria-label="Open navigation" aria-expanded="false"><span></span><span></span></button>
       <nav class="nav" aria-label="Main navigation">
         <a href="#services">Services</a>
-        <a href="#marketing">Digital marketing</a>
-        <a href="#work">Selected work</a>
-        <a href="#about">About</a>
+        <a href="#marketing">Marketing</a>
+        <a href="#work">Work</a>
+        <a href="#pricing">Pricing</a>
         <a href="#team">Team</a>
-        <a class="nav-cta" href="#contact">Start a project <span>↗</span></a>
+        <a class="nav-cta" href="/build">Build Your Solution <span>↗</span></a>
       </nav>
     </div>
   </header>
@@ -41,11 +41,11 @@
       <div class="container hero-inner">
         <div class="hero-copy">
           <div class="eyebrow"><span class="eyebrow-line"></span> TECHNOLOGY THAT MOVES BUSINESS FORWARD</div>
-          <h1>Engineering<br><em>digital possibilities.</em></h1>
-          <p class="hero-lead">We build websites, software and connected systems, then help you reach customers with branded reels and social media campaigns.</p>
+          <h1>Technology built<br><em>around you.</em></h1>
+          <p class="hero-lead">Choose a website, online store or custom system. See your estimate as you build. Your branding and styling are included.</p>
           <div class="hero-actions">
-            <a class="button button-primary" href="#contact">Discuss a project <span>↗</span></a>
-            <a class="text-link" href="#services">Explore what we do <span>↓</span></a>
+            <a class="button button-primary" href="/build">Build Your Solution <span>↗</span></a>
+            <a class="text-link" href="#pricing">Compare prices <span>↓</span></a>
           </div>
           <div class="hero-note"><span class="note-dot"></span> <a href="#marketing">Explore our social media services and reels ↗</a></div>
         </div>
@@ -65,6 +65,19 @@
         <span class="scroll-cue">SCROLL TO EXPLORE <b>↓</b></span>
       </div>
     </section>
+<section id="pricing" style="padding:75px 0;background:#f2f6ff;color:#0b1e42;scroll-margin-top:60px"><div class="container">
+<div class="section-index">PRICING / ZAR</div><h2>Choose your starting point.</h2>
+<p style="margin:20px 0">Every build reflects your brand. Choose features, hosting and ongoing support separately.</p>
+<div id="rates"></div>
+<style>#rates{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr));gap:14px;margin:24px 0}#rates a{display:grid;gap:10px;background:white;color:#10254b;border:1px solid #dce5f9;padding:24px;border-radius:18px;transition:.2s}#rates a:hover{border-color:#2458ed;transform:translateY(-3px)}#rates b{font-size:20px}#rates strong{color:#2256de;font-size:21px}#rates small{font-size:15px;line-height:1.5}</style>
+<script type="module">
+import {plans,festive,rand} from '/pricing.mjs'
+const sale=festive(),rates=document.querySelector('#rates')
+if(sale)rates.insertAdjacentHTML('beforebegin','<b style="color:#2056cd">Christmas offers through 31 December 2026 · Landing page + reel for R1,249 · New logo for R499</b>')
+rates.innerHTML=plans.map(([name,c,desc,,p],i)=>'<a href="/build?plan='+i+'"><b>'+name+' ↗</b><small>'+desc+'</small><strong>'+(sale&&p?'<del style="color:#64748b;font-size:15px">'+rand(c)+'</del> ':'')+(c?'From '+rand(sale&&p||c):'Book a call')+'</strong></a>').join('')
+</script>
+<a class="button button-primary" href="/build">Build Your Solution ↗</a>
+</div></section>
     <section class="intro section-pad">
       <div class="container intro-layout">
         <div class="section-index">01 / WHO WE ARE</div>
@@ -319,7 +332,7 @@
     <div class="container footer-main">
       <a class="brand brand-footer" href="#home"><span class="brand-mark">&lt;/&gt;</span><span class="brand-name">Indev<span>Tech</span></span></a>
       <p>Engineering digital possibilities.<br>Technology solutions built around business.</p>
-      <div class="footer-links"><a href="#services">Services</a><a href="#work">Selected work</a><a href="#about">About</a><a href="#team">Team</a><a href="#contact">Contact</a></div>
+      <div class="footer-links"><a href="#services">Services</a><a href="#work">Work</a><a href="#pricing">Pricing</a><a href="#team">Team</a><a href="#contact">Contact</a></div>
     </div>
     <div class="container footer-bottom"><span>© <span id="year"></span> Indev Technologies. All rights reserved.</span><span>Part of the Asterion Holdings venture portfolio.</span><a href="#home">Back to top ↑</a></div>
   </footer>
