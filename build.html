@@ -20,7 +20,7 @@ const $=id=>document.getElementById(id), sale=festive(),form=document.querySelec
 if(sale)$('offer').textContent='Christmas offers · Through 31 December 2026  /  Landing page + reel for R1,249'
 const start=Math.max(0,plans.findIndex((_,i)=>String(i)===new URLSearchParams(location.search).get('plan')))
 $('plans').innerHTML=plans.map(([name,c,desc,,p],i)=>`<label class=card><input type=radio name=plan value="${i}" ${i===start?'checked':''}>${name}<small>${desc}</small>${sale&&p?'<del>'+rand(c)+'</del> ':''}<strong>${c?'From '+rand(sale&&p||c):'Free'}</strong></label>`).join('')
-const menu=list=>list.map(([n,c],i)=>'<option value="'+i+'">'+n+(c?' · from '+rand(c)+(q.monthly==='On request'||free?'':'/mo'):c===null?' · on request':'')+'</option>').join('')
+const menu=list=>list.map(([n,c],i)=>'<option value="'+i+'">'+n+(c?' · from '+rand(c)+'/mo':c===null?' · on request':'')+'</option>').join('')
 $('host').innerHTML=menu(hosts);$('care').innerHTML=menu(care)
 $('specs').innerHTML=Object.entries(specs).map(([k,v])=>'<label>'+k+'<select>'+menu(v.map(x=>[x]))+'</select></label>').join('')
 $('extras').innerHTML=[['Customer engagement',0,6],['Business tools',6,12],['Online sales',12,20],['Creative services',20,25],['Operations',25,29]].map(([title,a,b])=>'<details><summary>'+title+'</summary>'+extras.slice(a,b).map(([n],j)=>'<label class=row><span><input type=checkbox id=x'+(a+j)+'>'+n+'</span><b id=c'+(a+j)+'></b></label>').join('')+'</details>').join('')
