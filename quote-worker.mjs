@@ -1,7 +1,9 @@
+import {enquiry} from './movanta-mail.mjs'
 import {price} from './pricing.mjs'
 const inbox='ntulib203@gmail.com'
 export default {async fetch(req,env){
  const url=new URL(req.url)
+ if(url.pathname==='/api/movanta')return enquiry(req,env)
  if(url.pathname!='/api/quote')return env.ASSETS.fetch(req)
  const ready=!!(env.BREVO_API_KEY&&env.QUOTE_SENDER&&env.QUOTE_LIMIT)
  const reply=(body,status=200)=>Response.json(body,{status,headers:{'Cache-Control':'no-store'}})

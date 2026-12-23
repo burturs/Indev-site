@@ -9,3 +9,5 @@ quote-worker.mjs
 README.md
 *.log
 checks.mjs
+movanta-mail.mjs
+movanta-checks.mjs
