@@ -1,8 +1,28 @@
 {
- "name":"indevtech",
- "main":"quote-worker.mjs",
- "compatibility_date":"2026-01-15",
- "keep_vars":true,
- "assets":{"directory":".","binding":"ASSETS","run_worker_first":["/api/quote","/api/movanta"]},
- "ratelimits":[{"name":"QUOTE_LIMIT","namespace_id":"237501","simple":{"limit":5,"period":60}}]
+  "name": "indevtech",
+  "main": "quote-worker.mjs",
+  "compatibility_date": "2026-01-15",
+  "keep_vars": true,
+  "assets": {
+    "directory": ".",
+    "binding": "ASSETS",
+    "run_worker_first": [
+      "/api/quote",
+      "/api/movanta"
+    ]
+  },
+  "ratelimits": [
+    {
+      "name": "QUOTE_LIMIT",
+      "namespace_id": "237501",
+      "simple": {
+        "limit": 5,
+        "period": 60
+      }
+    }
+  ],
+  "vars": {
+    "QUOTE_SENDER": "quotes@indevtech.co.za",
+    "MOVANTA_SENDER": "enquiries@movanta.co.za"
+  }
 }

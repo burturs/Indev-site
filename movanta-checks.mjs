@@ -18,3 +18,7 @@ assert.equal(sent[1].to[0].email,'test@example.com')
 assert(!sent[1].textContent.includes('private details'))
 assert.equal((await (await test('POST')).json()).confirmed,false)
 console.log('Movanta passed')
+const shared={...env,MOVANTA_BREVO_API_KEY:undefined,BREVO_API_KEY:'mock',MOVANTA_SENDER:'enquiries@movanta.co.za'}
+assert.equal((await (await test('POST',origin,shared)).json()).confirmed,true)
+assert.equal(sent.at(-1).sender.email,shared.MOVANTA_SENDER)
+assert.equal(sent.at(-1).replyTo.email,'ntulib203@gmail.com')
