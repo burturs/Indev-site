@@ -22,6 +22,13 @@ export async function enquiry(req,env){
  const send=(to,replyTo,subject,textContent)=>fetch('https://api.brevo.com/v3/smtp/email',{method:'POST',headers:{'api-key':mailKey,'Content-Type':'application/json'},body:JSON.stringify({sender:{name:'Movanta',email:env.MOVANTA_SENDER},to:[{email:to}],replyTo:{email:replyTo},subject,textContent})})
  const admin=await send(inbox,email,'Movanta | '+topic+' | '+id,[name,company,email,topic,message].join('\n'))
  if(!admin.ok)return reply({},502)
+ if(['Transporter partnership','Wholesale and SME distribution','Movanta Platform pilot interest'].includes(topic)){
+  try{
+   const kind=topic==='Transporter partnership'?'Carrier':'Delivery'
+   const summary=[name,company,message].join('\n')
+   await env.MOVANTA_INTAKE_KV.put('lead:'+id+':'+crypto.randomUUID(),JSON.stringify({ref:id,kind,email,summary}),{expirationTtl:604800})
+  }catch{console.warn('Movanta manual import needed',id)}
+ }
  let confirmed=false
  try{confirmed=(await send(email,inbox,'Movanta enquiry | '+id,'Thank you for contacting Movanta. Your reference is '+id+'.\n\n'+topic+'\n\nOur team will review your request and contact you about next steps. This is not a confirmed booking or an invitation to the pilot.\n\nReply with your reference for assistance.\nMovanta • movanta.co.za')).ok}catch{}
  return reply({ok:true,id,confirmed})
