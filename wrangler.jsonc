@@ -11,6 +11,7 @@
       "/api/movanta"
     ]
   },
+  "kv_namespaces": [{"binding":"MOVANTA_INTAKE_KV","id":"b91c10e33d3d4e03823ed53f3b1f2c59"}],
   "ratelimits": [
     {
       "name": "QUOTE_LIMIT",
