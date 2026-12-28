@@ -1,7 +1,7 @@
 import {enquiry} from './movanta-mail.mjs'
 import {price} from './pricing.mjs'
 const inbox='ntulib203@gmail.com'
-export default {async fetch(req,env){
+export default {async fetch(req,env,ctx){
  const url=new URL(req.url)
  if(url.pathname==='/api/movanta')return enquiry(req,env)
  if(url.pathname!='/api/quote')return env.ASSETS.fetch(req)
@@ -24,7 +24,17 @@ export default {async fetch(req,env){
  const send=async payload=>fetch('https://api.brevo.com/v3/smtp/email',{method:'POST',headers:{'api-key':env.BREVO_API_KEY,'Content-Type':'application/json'},body:JSON.stringify(payload)})
  const owner=await send({...msg,to:[{email:inbox}],replyTo:{email},subject:'New project enquiry '+id,textContent:[client,email,notes,q.text].join('\n')})
  if(!owner.ok)return reply({},502)
- if(!(await send(msg)).ok)return reply({},502)
+ let accepted=false
+ try{accepted=(await send(msg)).ok}finally{
+  const {channel,campaign}=body.attribution||{}
+  const src=typeof channel==='string'&&/^(instagram|facebook|linkedin|tiktok|partner|search)$/.test(channel)?channel:'unknown'
+  const code=typeof campaign==='string'&&/^(two-taps|built-around-you|powered-by-indev|(?:sme|artist|professional)-\d{4}-\d\d-\d\d-\d{1,3})$/.test(campaign)?campaign:'unassigned'
+  if(env.IMOS_RECEIPTS&&ctx)ctx.waitUntil((async()=>{
+   await env.IMOS_RECEIPTS.prepare('INSERT OR IGNORE INTO receipts(ref,plan,channel,campaign,status) VALUES(?,?,?,?,?)').bind(id,body.plan,src,code,accepted?'accepted':'check delivery').run()
+   await env.IMOS_RECEIPTS.prepare("DELETE FROM receipts WHERE created < datetime('now','-90 days')").run()
+  })().catch(()=>console.error('Receipt write failed')))
+ }
+ if(!accepted)return reply({},502)
  return reply({ok:true})
  }catch{return reply({},400)}
 }}

@@ -11,6 +11,7 @@
       "/api/movanta"
     ]
   },
+  "d1_databases": [{"binding":"IMOS_RECEIPTS","database_name":"indevtech-imos","database_id":"ce615eaa-b6ef-4088-b298-a6e781fd26b3"}],
   "kv_namespaces": [{"binding":"MOVANTA_INTAKE_KV","id":"b91c10e33d3d4e03823ed53f3b1f2c59"}],
   "ratelimits": [
     {
