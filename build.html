@@ -41,13 +41,13 @@ const menu=list=>list.map(([n,c],i)=>'<option value="'+i+'">'+n+(c?' · from '+r
 $('host').innerHTML=menu(hosts);$('care').innerHTML=menu(care)
 $('specs').innerHTML=Object.entries(specs).map(([k,v])=>'<label>'+k+'<select>'+menu(v.map(x=>[x]))+'</select></label>').join('')
 $('extras').innerHTML=[['Customer engagement',0,6],['Business tools',6,12],['Online sales',12,20],['Creative services',20,25],['Operations',25,29]].map(([title,a,b])=>'<details><summary>'+title+'</summary>'+extras.slice(a,b).map(([n],j)=>'<label class=row><span><input type=checkbox id=x'+(a+j)+'>'+n+'</span><b id=c'+(a+j)+'></b></label>').join('')+'</details>').join('')
-const panels=[...document.querySelectorAll('section'),$('estimate')]
+const panels=[...document.querySelectorAll('main .layout > div > section'),$('estimate')]
 let step=0,data,q,online=false
 const picks=new Set(), deps={18:[17,6],17:[6],8:[6],19:[6],16:[12]}
 const tabs=[...$('steps').children]
 function go(i){
  step=i
- panels.forEach((p,j)=>{p.hidden=j!==i&&j!==4})
+ panels.forEach((p,j)=>{p.hidden=j!==i&&p!==$('estimate')})
  tabs.forEach((a,j)=>a.setAttribute('aria-current',j===i?'step':'false'))
  $('next').hidden=i===3
  $('next').textContent=data.plan===9?'Continue to enquiry →':['Customise features →','Choose hosting →','Review & request →'][i]
