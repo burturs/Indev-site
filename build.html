@@ -13,7 +13,7 @@
 <section id=options><h2><b>02</b> &nbsp; Add features</h2><p>Included features and required extras are selected automatically. Untick the parent feature to remove a required extra.</p><div id=extras></div>
 <div class=grid><label>Extra pages · R450 each<input id=pages type=number min=0 max=50 value=0></label><label>Copywriting · R350 per page<input id=copy type=number min=0 max=50 value=0></label></div></section>
 <section class=box id=infra><h2><b>03</b> &nbsp; Hosting and care</h2><label>Hosting<select id=host></select></label><details><summary>Advanced infrastructure</summary><p>Specific requirements need a separate infrastructure quote.</p><div id=specs class=grid></div></details><label>Monthly maintenance<select id=care></select></label><small>All care plans include monitoring and updates. Backups run weekly on Essential and daily on Business and Premium.</small></section>
-<section class=box id=form><h2>Request your quotation</h2><form><label>Name or business<input required maxlength=80 name=client autocomplete=name></label><label>Email address<input type=email required maxlength=150 name=email autocomplete=email></label><label>Project goals, budget or deadline (optional)<textarea name=notes maxlength=600 rows=3></textarea></label><label><input type=checkbox required>I agree to IndevTech using these details to quote and follow up on this project.</label><button id=send>Prepare request</button><div role=status id=status></div><small id=help></small></form></section>
+<section class=box id=form><h2>Request your quotation</h2><form><label>Name or business<input required maxlength=80 name=client autocomplete=name></label><label>Email address<input type=email required maxlength=150 name=email autocomplete=email></label><label>Project goals, budget or deadline (optional) · Avoid sensitive personal data<textarea name=notes maxlength=600 rows=3></textarea></label><label><input type=checkbox required>I agree to IndevTech using these details to quote and follow up on this project.</label><small style="display:block">Asterion Holdings (Pty) Ltd uses Cloudflare and Brevo to process this enquiry. No promotional subscription. For access, correction or deletion requests email <a href="mailto:ntulib203@gmail.com">ntulib203@gmail.com</a>.</small><button id=send>Prepare request</button><div role=status id=status></div><small id=help></small></form></section>
 </div><aside id=estimate><small>● &nbsp; LIVE ESTIMATE &nbsp; / &nbsp; ZAR</small><div aria-live=polite id=totals></div><p id=rows></p><small id=note></small><a class=cta href="#form">Request quotation ↗</a><a href="#" id=print>Print or save as PDF</a></aside></div></main><nav><span id=bar></span><a href="#estimate">Review ↑</a></nav>
 <script type=module>
 import {plans,extras,care,hosts,specs,rand,festive,price} from './pricing.mjs'
@@ -58,6 +58,8 @@ function mode(){
 }
 mode()
 fetch('/api/quote').then(r=>r.json()).then(r=>{online=r.ready===true;mode()}).catch(()=>{})
+const sector=new URLSearchParams(location.search).get('sector')
+if(['sme','artist','professional'].includes(sector)&&!form.elements.notes.value)form.elements.notes.value='Free consultation ('+sector+') – '
 form.onsubmit=async e=>{
  e.preventDefault()
  const fields=Object.fromEntries(new FormData(form))
