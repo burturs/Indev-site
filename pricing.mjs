@@ -1,5 +1,5 @@
 export const plans=[
- ['Landing page',1500,'One page, six sections, WhatsApp, maps and one revision.',[],999],
+ ['Landing page',999,'One page, six sections, WhatsApp, maps and one revision.',[]],
  ['Business website',3500,'Five pages, gallery, analytics and two revisions.',[0],2499],
  ['Dynamic website',7500,'Ten pages, editable content, staff training and three revisions.',[0,4,6,7]],
  ['Online store',10000,'30 products, shipping rules, orders and sales reports.',[0,6,7,10,12,13,15]],
@@ -43,6 +43,6 @@ export function price({plan,add,host,maintenance,pages,copy,settings},sale=festi
  rows.push(hosting+' · '+(h===null?'Quote required':rand(h)+'/mo'),support+' · '+rand(m)+'/mo')
  settings.forEach((v,i)=>{if(v)rows.push(Object.keys(specs)[i]+' · '+Object.values(specs)[i][v])})
  const upfront=plan===9?'To scope':rand(total),monthly=h===null&&!m?'On request':rand((h||0)+m)+(h===null?' + quote':'')
- const note='Indicative pricing subject to scope review. Domain, hardware, licences, usage and third-party fees are separate.'+(sale?' Christmas rates valid through 31 December 2026.':'')
+ const note='Indicative pricing subject to scope review. Domain, hardware, licences, usage and third-party fees are separate.'+(sale?' Seasonal rates valid through 31 December 2026.':'')
  return {rows,upfront,monthly,note,text:[...rows,'','Once-off from '+upfront,'Monthly from '+monthly,note].join('\n')}
 }

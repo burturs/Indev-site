@@ -1,5 +1,5 @@
 const origins=['https://movanta.co.za','https://www.movanta.co.za']
-const inbox='ntulib203@gmail.com'
+const inbox='hello@indevtech.co.za'
 const topics=['Supply chain advisory','Mining & commodity logistics','Logistics & operations solutions','Corporate transactions & partnerships','Supply chain finance','Become a partner','Other enquiry','Wholesale and SME distribution','Movanta Platform pilot interest','Transporter partnership']
 export async function enquiry(req,env){
  const origin=req.headers.get('Origin')

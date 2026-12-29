@@ -9,7 +9,7 @@ root.innerHTML='<section style="padding:14px;background:#fff;border:1px solid #c
 document.body.append(root)
 const [yes,no,settings]=root.querySelectorAll('button')
 for(const b of [yes,no,settings])b.style='background:#fff;color:#1745a6;border:1px solid #9bb3df;border-radius:10px;font:600 13px system-ui;padding:9px;cursor:pointer;width:auto'
-function show(open){root.firstChild.hidden=!open;settings.hidden=open;root.firstChild.style.display=open?'block':'none';settings.style.display=open?'none':'inline-block'}
+function show(open){root.firstChild.hidden=!open;settings.hidden=open;root.firstChild.style.display=open?'block':'none';settings.style.display=open?'none':'inline-block';if(document.getElementById('contact')){document.getElementById('contact').append(settings);settings.style.marginLeft='12px';root.hidden=!open}}
 settings.onclick=()=>show(true)
 function enable(){
  if(active)return

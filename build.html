@@ -1,162 +1,187 @@
-<!doctype html><html lang=en-ZA><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>Build Your Solution | IndevTech</title>
-<script defer src="/measurement.js"></script>
+<!doctype html><html lang=en-ZA><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Indev Technologies · Digital studio</title>
 <style>
-*{box-sizing:border-box}body{margin:0;color:#101f40;background:#f4f7fc;font:16px/1.5 'DM Sans',Arial,sans-serif}header,main{width:min(1160px,92%);margin:auto}header,nav,.row,summary{display:flex;align-items:center;justify-content:space-between;gap:12px}header{padding:24px 0}a{color:#194ed3;text-decoration:none}header a:first-child{font:bold 23px Arial;letter-spacing:-1px}header a:last-child{font-size:14px}h1{font-size:clamp(39px,5vw,70px);line-height:1.04;letter-spacing:-.06em;margin:30px 0 14px}em,b{color:#2159da;font-style:normal}p,small{color:#52627d}main{padding-bottom:100px}.layout{display:grid;grid-template-columns:1fr 350px;gap:32px;margin-top:32px;align-items:start}.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}h2{margin:0 0 18px;font-size:23px;letter-spacing:-.7px}section,details{margin-bottom:24px}label,summary{cursor:pointer}label{display:block;font-weight:600;font-size:15px}.card,details,section.box{border:1px solid #d6dfed;border-radius:16px;background:white;padding:20px;min-width:0}.card:has(:checked){outline:2px solid #285ff2;background:#edf4ff}.card:hover{border-color:#285ff2}.card small{display:block;font-weight:400;margin:8px 0}.card strong{font-size:21px;letter-spacing:-.6px}input,select,textarea,button{font:inherit;accent-color:#205aff}input[type=radio],input[type=checkbox]{width:18px;height:18px;margin:0 8px 0 0;vertical-align:middle}input:not([type=radio],[type=checkbox]),select,textarea{display:block;width:100%;border-radius:9px;padding:12px;background:white;border:1px solid #b5c5de;margin:6px 0 16px;font-weight:400;color:inherit}summary{font-weight:bold}summary:after{content:'+'}details[open]>summary:after{content:'−'}details[open]>summary{margin-bottom:15px}.row{border-top:1px solid #e2e8f1;padding:12px 0}.row b{white-space:nowrap}aside{position:sticky;top:15px;background:radial-gradient(ellipse at 100% 0,#214988,transparent 55%),#0b1220;color:white;padding:26px;border-radius:21px;max-height:94vh;overflow:auto}aside small,aside p,aside a{color:#cedfff}aside strong{font-size:34px;letter-spacing:-1px}aside p{font-size:14px;line-height:1.9;border-block:1px solid #ffffff33;padding:15px 0}button,.cta{cursor:pointer;text-align:center;background:#235abe;color:white;border:0;display:block;padding:14px;border-radius:10px;font-weight:bold;width:100%;margin:14px 0}button:disabled{opacity:.6}aside .cta{background:#fff;color:#163a99}nav{display:none}#offer{color:#194ed3;font-weight:bold}#status{overflow-wrap:anywhere}del{font-weight:400;color:#64758d}#form{scroll-margin:20px}
-@media(max-width:900px){.layout{display:block}aside{position:static;max-height:none}nav{display:flex;position:fixed;bottom:0;background:#0b1220;color:white;width:100%;padding:14px 4% calc(14px + env(safe-area-inset-bottom));font-size:14px}nav a{color:white;font-weight:bold}#estimate{scroll-margin-bottom:90px}}
-@media(max-width:550px){.grid{grid-template-columns:1fr}.card{padding:15px}.row{font-size:14px}}
-@media print{header,nav,section,details,.cta,aside a{display:none}aside{position:static;max-height:none}aside,aside *{color:black!important;background:white} .layout{display:block}}
-[hidden]{display:none!important}
-#steps{display:flex;gap:4px;scroll-margin:12px}
-#steps button,#previous,#clear{background:#e1eafa;color:#164098}
-#steps button{padding:13px 2px;font-size:clamp(12px,3vw,16px)}
-#steps [aria-current=step]{background:#194ed3;color:white}
-#current{font-weight:bold;color:#194ed3;margin-bottom:12px}
-#why{color:#754106;margin-bottom:12px}
-#review{white-space:pre-line;background:#f3f7ff;padding:16px;border-radius:12px}
-.row small{display:block;font-weight:400;margin-left:26px}
-.row:has(:checked){background:#eff6ff}
-#remove button{background:#163770;text-align:left;font-size:14px;padding:10px;margin:6px 0}
-.layout>div{min-width:0}
-@media(max-width:550px){input,select,textarea{font-size:16px}select{max-width:100%}.row{flex-wrap:wrap}#steps button{letter-spacing:-.3px}}
-@media print{#steps,.layout>div,#remove{display:none!important}aside{overflow:visible}}
+*{box-sizing:border-box}html{scroll-padding-top:80px}body{margin:0;background:#07090f;color:#f9fafc;font:16px Arial,sans-serif;letter-spacing:-.025em}button,input,select{font:inherit;color:inherit}button,a{cursor:pointer;transition:.25s;color:inherit;text-decoration:none}button{border:0;background:none;padding:0}button:hover,a:hover{opacity:.79}button:active{transform:scale(.97)}header,nav,.flex,.brand,.spread,.tabs,.bar{display:flex;align-items:center;gap:16px}.spread,header,.bar{justify-content:space-between}header{position:sticky;top:0;z-index:9;padding:0 5%;height:72px;background:#07090ff2;backdrop-filter:blur(16px);border-bottom:1px solid #ffffff16}.brand{font-size:23px;letter-spacing:-1px;font-weight:bold;gap:6px}nav{gap:30px;color:#c2c8d5;font-size:14px}nav button.on{color:#84aaff}.pill,.chip,.circle{display:inline-flex;align-items:center;justify-content:center;border-radius:60px;background:#3364ff;padding:16px 24px;font-size:15px;font-weight:600;color:white;gap:16px}header .pill{padding:12px 19px;background:white;color:#11131b}.chip,.circle{background:transparent;border:1px solid #85899966;padding:11px 17px;font-weight:400;font-size:14px}.circle{width:42px;height:42px;padding:0;font-size:21px}.on.chip{background:white;color:#111}
+section{padding:6vw 7%}#home{display:grid;grid-template-columns:46% 54%;align-items:center;min-height:clamp(610px,77svh,920px);background:radial-gradient(ellipse 48% 68% at 78% 47%,#1e55dc 0,#0e235c 42%,transparent 85%);overflow:hidden}h1,h2,h3,p{margin:0}h1,h2,h3{font-weight:500;letter-spacing:-.069em;line-height:1}h1{font-size:clamp(56px,6.35vw,145px);margin:28px 0}h1 span{color:#83aaff}h2{font-size:clamp(38px,4.5vw,96px);margin:20px 0}h3{font-size:30px}p{line-height:1.55;color:#b6bfce;max-width:46ch;margin:18px 0 28px;font-size:clamp(16px,1.25vw,22px)}small,.tag{font:600 11px/1.4 monospace;text-transform:uppercase;letter-spacing:.13em;color:#93b5ff}.stage{position:relative;perspective:1100px;padding:5% 0 6% 6%}.window{position:relative;display:block;width:100%;text-align:left;border-radius:19px;overflow:hidden;box-shadow:0 35px 65px #0008,0 0 0 1px #ffffff59;background:#10141d;transform:rotateY(-13deg) rotateX(6deg) rotateZ(3deg);transition:.6s}.stage:hover .window{transform:rotateY(-4deg) rotateX(2deg)}.chrome{display:flex;align-items:center;gap:5px;background:#161a23;padding:12px 16px;font:11px monospace;color:#bbc3d0}.chrome i{width:7px;height:7px;border-radius:50%;background:#63718a}.chrome span{margin:auto}.cover{position:relative;isolation:isolate;overflow:hidden;display:flex;align-items:flex-end;aspect-ratio:1.49;background:#151922;padding:6%;container-type:inline-size}.cover:before{content:'';position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,#070508db,transparent 78%),linear-gradient(transparent 48%,#08070bd9),url(/assets/kelo.webp) 80% 35%/58% auto no-repeat,#151313}.cover strong{font-size:13cqw;line-height:.85;letter-spacing:-.08em;display:block}.cover label{display:block;font-size:2.2cqw;letter-spacing:.14em;margin-bottom:4%;color:#ffbf81}.cover b{display:block;font-size:2.6cqw;margin-top:7%;font-weight:400}.floating{position:absolute;right:-3%;bottom:0;background:#131722e8;padding:16px 20px;border-radius:18px;border:1px solid #ffffff38;box-shadow:0 18px 45px #0006;font-size:13px}.wave{display:flex;align-items:center;gap:3px;height:32px}.wave i{width:3px;background:#87abff;border-radius:6px;animation:beat 1.4s ease-in-out infinite alternate}@keyframes beat{to{transform:scaleY(.25)}}#about{display:flex;align-items:center;gap:4%;background:#10141e;padding-block:3.5vw}#about img{width:clamp(78px,9vw,170px);aspect-ratio:1;border-radius:50%;object-fit:cover;object-position:center 39%}#about p{max-width:67ch;margin:9px 0;color:#ecf0fb;font-size:clamp(17px,1.55vw,29px)}#work{padding-top:7vw}.tabs{flex-wrap:wrap;gap:8px;margin:26px 0}.case{display:grid;grid-template-columns:55% 1fr;gap:6%;align-items:center}.case .visual{aspect-ratio:1.5;border-radius:22px;overflow:hidden;position:relative;background:#111b30}.visual .cover{height:100%}.case h3{font-size:clamp(34px,3.4vw,76px);margin-top:15px}.case a{display:inline-block;margin-top:20px;color:#98b9ff}.visual svg{width:100%;height:100%}.truck{offset-path:path('M60 240 Q160 240 160 160 T270 100 L390 100 Q460 100 460 180 T550 260');animation:drive 6s linear infinite}@keyframes drive{to{offset-distance:100%}}.auto{display:grid;place-items:center;height:100%;background:radial-gradient(ellipse,#fff,#ced3dc);color:black}.auto img{width:39%;mix-blend-mode:multiply}.auto div{background:white;padding:4%;width:80%;border-radius:14px;box-shadow:0 14px 30px #0001;font-size:clamp(13px,1.3vw,24px)}
+#services{background:#edf1f8;color:#121727}#services p{color:#50596e}details{border-top:1px solid #99a2b766;padding:20px 0}summary{cursor:pointer;font-size:clamp(22px,2vw,42px);letter-spacing:-.04em;list-style:none}summary:after{content:'+';float:right}details[open] summary:after{content:'−'}#contact{background:#173ac6}#contact p{color:white}#contact a{border-bottom:1px solid}
+[hidden]{display:none!important}#builder{background:#f7f8fb;color:#111827;min-height:100svh;--line:#d8dde6}.bar{padding:14px 4%;background:white;border-bottom:1px solid var(--line)}.steps{display:flex;gap:18px}.steps button{font-size:14px;color:#586276;padding:10px 0;border-bottom:2px solid transparent}.steps .on{border-color:#2859ee;color:#174adc}.layout{display:grid;grid-template-columns:56% 44%;align-items:start}.left{position:sticky;top:0;padding:4vw;min-height:calc(100svh - 72px);background:radial-gradient(ellipse at center,#bdceff,#e6ebf6 72%);display:grid;align-content:center;gap:20px}.right{padding:3vw 4vw 125px}#builder p{color:#586276;font-size:15px;margin:12px 0 22px}#builder small{color:#3554ae}#builder h2{font-size:clamp(32px,3vw,65px)}.choice,select,input{border:1px solid #d4d9e3;background:white;width:100%;border-radius:14px;padding:16px;text-align:left;margin:5px 0}.choice{display:grid;grid-template-columns:1fr auto;gap:6px 12px}.choice.on{border-color:#2259f7;box-shadow:inset 0 0 0 1px #2259f7;background:#f0f5ff}.choice span{grid-column:1/-1;color:#586276;font-size:14px;line-height:1.45}.choice b{font-size:15px}.choice em{font-size:14px;font-style:normal;color:#1b4cc3}#builder label{display:block;font-size:14px;margin:16px 0 8px;font-weight:bold}#builder summary{font-size:17px}#builder details{margin-top:14px}.swatch{width:36px;height:36px;border-radius:50%;border:3px solid white;box-shadow:0 0 0 1px #ccc}.swatch.on{box-shadow:0 0 0 2px #121827}.foot{position:fixed;bottom:0;right:0;width:44%;background:white;padding:16px 3% calc(16px + env(safe-area-inset-bottom));border-top:1px solid var(--line);z-index:4}.foot strong{font-size:21px}.foot span{display:block;font-size:12px;color:#48516a;margin-top:4px}.mock{width:100%;margin:auto;transition:.4s;border:6px solid #1c202d;border-radius:18px;overflow:hidden;box-shadow:0 25px 45px #17285833;container-type:inline-size}.phone{width:45%;max-width:300px}.screen{background:var(--paper);color:var(--ink);font-family:var(--face);padding:5%;position:relative;isolation:isolate;overflow:hidden;min-height:56cqw}.screen .spread{font-size:2.4cqw;gap:4px}.screen .spread b{max-width:50%;white-space:nowrap;text-overflow:ellipsis;overflow:hidden}.screen h3{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;font-size:7cqw;max-width:59%;margin:11% 0 5%;overflow-wrap:anywhere}.screen .action{display:inline-block;font-size:2.5cqw;border-radius:var(--radius);background:var(--accent);padding:2.3% 4%;color:white}.art{position:absolute;z-index:-1;right:4%;top:23%;width:34%;aspect-ratio:1;border-radius:var(--radius);background:radial-gradient(circle at 30% 26%,#ffffffaa,transparent 32%),linear-gradient(140deg,var(--accent),#090b23);box-shadow:inset -1cqw -2cqw 5cqw #0003,0 2cqw 3cqw #0002;display:grid;place-items:center;color:white;font-size:12cqw}.screen footer{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;font-size:2.5cqw;margin-top:7%;border-top:1px solid #8884;padding-top:3%;overflow-wrap:anywhere}.phone .screen{min-height:142cqw}.phone .screen h3{font-size:11cqw;max-width:100%;margin-top:64%}.phone .screen .spread,.phone .screen footer,.phone .action{font-size:4cqw}.phone .art{top:13%;width:46%;right:27%}.phone .screen .spread span{display:none}.darkchip{background:#171f31;color:white}.line{padding:12px 0;border-bottom:1px solid var(--line);line-height:1.4;font-size:15px}.fade{animation:appear .38s ease-out}@keyframes appear{from{opacity:.2;transform:translateY(8px)}}#menu{display:none}
+@media(max-width:900px){header{gap:8px;height:62px}#home .flex{flex-wrap:wrap}#home .pill{padding:14px 18px}header .pill{margin-left:auto;font-size:13px;padding:11px 14px}.brand{font-size:19px}.brand svg{width:34px}#menu{display:block;padding:10px 4px;font-size:14px}nav{display:none;position:absolute;inset:100% 0 auto;background:#0c101b;padding:12px 6% 26px;gap:0}nav.show{display:grid}nav button{text-align:left;border-bottom:1px solid #ffffff27;padding:16px}section{padding:54px 6%}#home,.case,.layout{display:block}#home{padding-top:46px;background:radial-gradient(ellipse 77% 40% at 58% 75%,#1e55dc,transparent)}h1{font-size:clamp(54px,12.6vw,90px);margin:20px 0}.stage{margin:24px auto 0;padding:4% 3% 6%;max-width:540px}.floating{right:0;padding:10px 12px}.wave{height:24px}.wave i{width:2px}#about{padding:30px 6%;align-items:flex-start}#about img{width:58px}#about p{font-size:16px}#work{padding-top:52px}.case .visual{margin-bottom:26px}.tabs .chip{font-size:13px;padding:10px 13px}.bar{flex-wrap:wrap;gap:5px;padding:9px 5%}.steps{order:3;width:100%;justify-content:space-between;gap:5px}.steps button{font-size:13px}.left{min-height:0;position:sticky;top:0;z-index:2;gap:8px;padding:10px 5% 14px}.left .chip{padding:6px 12px;font-size:12px}.left .flex{gap:5px}.mock{max-width:min(88vw,40svh);border-width:4px;border-radius:10px}.phone{max-width:min(42vw,19svh)}.right{padding:24px 5% 135px}.foot{width:100%;padding:12px 5% calc(12px + env(safe-area-inset-bottom));gap:8px}.foot .pill{font-size:14px;padding:14px 18px}.foot strong{font-size:18px}#builder h2{margin:10px 0}.choice{padding:14px}.right input,.right select{font-size:16px}}
+@media(max-height:600px){.left{position:relative}.mock{max-width:330px}.phone{max-width:145px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+@media(max-width:365px){.brand{font-size:16px;gap:2px}header .pill{padding:10px;font-size:12px}.steps button{font-size:11px}.foot .flex{gap:5px}.foot .pill{padding:12px}.foot strong{font-size:16px}}#builder .chip,#builder .circle{color:#202943}#builder .darkchip{color:white}#builder .chip:focus-visible,button:focus-visible{outline:3px solid #477aff;outline-offset:3px}
+#builder .choice b{font-size:16px}.compare{display:grid;grid-template-columns:1fr 1fr;gap:12px}.compare>div{padding:12px 0;overflow-wrap:anywhere}.compare p{margin:6px 0!important}.compare .line{font-size:14px}.compare strong{display:block;margin:6px 0}.right details{padding:14px 0}.right .bundle{padding:14px;background:#eaf0ff;border-radius:14px;margin:10px 0 18px;font-size:14px;line-height:1.6}.bundle ul{margin:6px 0;padding-left:18px}#builder .foot .pill{white-space:nowrap}#builder input[type=checkbox]{width:18px;height:18px;vertical-align:middle}textarea{width:100%;padding:10px;border:1px solid #ced5e4;border-radius:10px;font:inherit}.right form{padding-top:14px}#status{padding:14px 0;line-height:1.5}.left{z-index:2}.right{min-width:0}.left .mock{min-width:0}#builder .left{grid-template-columns:minmax(0,1fr)}#builder small{letter-spacing:.06em}#builder .choice em{text-align:right}#builder .screen footer{min-height:5cqw}#builder .screen .action{max-width:100%}.right input,.right select,.right button,.right summary{scroll-margin:95px 0 120px}#builder .foot[hidden]{display:none!important}
+@media(max-width:900px){.right input,.right select,.right button,.right summary{scroll-margin-top:37svh}.steps{gap:2px}.right{padding-bottom:155px}.left{box-shadow:0 5px 14px #09184012}.foot .flex{gap:6px}.steps button{padding:10px 0}.left .spread{gap:5px}}
 </style>
-<header><a href="/">&lt;/&gt; IndevTech</a><a href="/">← Back to home</a></header>
-<main><h1>Build your <em>quote.</em></h1><p>Your colours, logo placement, typography and styling are included in every build.</p><div id=offer></div>
-<div id=steps><button>1 Project</button><button>2 Features</button><button>3 Hosting</button><button>4 Review</button></div>
-<div class=layout><div><div id=current></div><div id=why role=status></div>
-<section><h2><b>01</b> &nbsp; Choose your project</h2><div class=grid id=plans></div></section>
-<section id=options><h2><b>02</b> &nbsp; Add features</h2><p>Tick to add, untick to remove. Prices include any required features you still need. Shared items are charged once. Optional choices carry over when switching packages.</p>
-<input id=find type=search aria-label="Search features" placeholder="Search features, e.g. payment"><p hidden id=empty>No matches. Try another word or describe your idea at review.</p><div id=extras></div>
-<div class=grid><label>Extra pages · R450 each<input id=pages type=number min=0 max=50 value=0></label><label>Copywriting · R350 per page<input id=copy type=number min=0 max=50 value=0></label></div><button id=clear>Clear optional features and page counts</button></section>
-<section class=box id=infra><h2><b>03</b> &nbsp; Hosting and care</h2><label>Hosting<select id=host></select></label><details><summary>Advanced infrastructure</summary><p>Specific requirements need a separate infrastructure quote.</p><div id=specs class=grid></div></details><label>Monthly maintenance<select id=care></select></label><small>All care plans include monitoring and updates. Backups run weekly on Essential and daily on Business and Premium.</small></section>
-<section class=box id=form><h2>Review your request</h2><p id=review></p><form><label>Name or business<input required maxlength=80 name=client autocomplete=name></label><label>Email address<input type=email required maxlength=150 name=email autocomplete=email></label><label>Project goals, budget or deadline (optional) · Avoid sensitive personal data<textarea name=notes maxlength=600 rows=3></textarea></label><label><input type=checkbox required>I agree to IndevTech using these details to quote and follow up on this project.</label><small style="display:block">Asterion Holdings (Pty) Ltd uses Cloudflare and Brevo to process this enquiry. No promotional subscription. For access, correction or deletion requests email <a href="mailto:ntulib203@gmail.com">ntulib203@gmail.com</a>.</small><button id=send>Prepare request</button><div role=status id=status></div><small id=help></small></form></section><button id=next></button><button id=previous>← Back</button>
-</div><aside id=estimate><small>● &nbsp; LIVE ESTIMATE &nbsp; / &nbsp; ZAR</small><div aria-live=polite id=totals></div><p id=rows></p><div id=remove></div><small id=note></small><a class=cta href="#form">Request quotation ↗</a><a href="#" id=print>Print or save as PDF</a></aside></div></main><nav><span id=bar></span><a href="#estimate">Estimate ↓</a></nav>
-<script type=module>
-import {plans,extras,care,hosts,specs,rand,festive,price} from './pricing.mjs'
-const $=id=>document.getElementById(id), sale=festive(),form=document.querySelector('form')
-if(sale)$('offer').textContent='Christmas offers · Through 31 December 2026  /  Landing page + reel for R1,249'
-const start=Math.max(0,plans.findIndex((_,i)=>String(i)===new URLSearchParams(location.search).get('plan')))
-$('plans').innerHTML=plans.map(([name,c,desc,,p],i)=>`<label class=card><input type=radio name=plan value="${i}" ${i===start?'checked':''}>${name}<small>${desc}</small>${sale&&p?'<del>'+rand(c)+'</del> ':''}<strong>${c?'From '+rand(sale&&p||c):'Free'}</strong></label>`).join('')
-const menu=list=>list.map(([n,c],i)=>'<option value="'+i+'">'+n+(c?' · from '+rand(c)+'/mo':c===null?' · on request':'')+'</option>').join('')
-$('host').innerHTML=menu(hosts);$('care').innerHTML=menu(care)
-$('specs').innerHTML=Object.entries(specs).map(([k,v])=>'<label>'+k+'<select>'+menu(v.map(x=>[x]))+'</select></label>').join('')
-$('extras').innerHTML=[['Customer engagement',0,6],['Business tools',6,12],['Online sales',12,20],['Creative services',20,25],['Operations',25,29]].map(([title,a,b])=>'<details><summary>'+title+'</summary>'+extras.slice(a,b).map(([n],j)=>'<label class=row><span><input type=checkbox id=x'+(a+j)+'>'+n+'</span><b id=c'+(a+j)+'></b></label>').join('')+'</details>').join('')
-const panels=[...document.querySelectorAll('main .layout > div > section'),$('estimate')]
-let step=0,data,q,online=false
-const picks=new Set(), deps={18:[17,6],17:[6],8:[6],19:[6],16:[12]}
-const tabs=[...$('steps').children]
-function go(i){
- step=i
- panels.forEach((p,j)=>{p.hidden=j!==i&&p!==$('estimate')})
- tabs.forEach((a,j)=>a.setAttribute('aria-current',j===i?'step':'false'))
- $('next').hidden=i===3
- $('next').textContent=data.plan===9?'Continue to enquiry →':['Customise features →','Choose hosting →','Review & request →'][i]
- $('previous').hidden=!i
- $('steps').scrollIntoView()
- panels[i].querySelector('h2').focus({preventScroll:true})
+<div id=studio><header><button class=brand data-go=home><svg width="46" height="36" viewBox="0 0 50 38" aria-hidden="true"><path d="M15 9 4 19l11 10M35 9l11 10-11 10" fill="none" stroke="currentColor" stroke-width="4.5" stroke-linejoin="round"/><g transform="translate(25 19) skewX(-20)" fill="#548fff"><path d="M-2.8 -7H2.8V15H-2.8Z"/><circle cy="-13" r="3.25"/></g></svg> IndevTech</button><nav><button data-go=home>Home</button><button data-go=about>About</button><button data-go=work>Projects</button><button data-go=services>Services</button><button data-go=contact>Contact</button></nav><button class=pill data-build>Design your site</button><button id=menu aria-expanded=false>Menu</button></header>
+<section id=home><div><small>Indev Technologies &nbsp; / &nbsp; South Africa</small><h1>Make the web<br><span>your own.</span></h1><p>We design websites, online stores and custom software. Try your brand in a live preview and see what it costs to build.</p><div class=flex><button class=pill data-build>Design your site →</button><button data-go=work>See our work ↓</button></div></div>
+<div class=stage><button class=window data-project=0 aria-label="Explore the DaBoy Kelo project"><div class=chrome><i></i><i></i><i></i><span>daboykelo.co.za</span></div><div class=cover><div><label>DJ &amp; PRODUCER</label><strong>DaBoy<br>Kelo</strong><b>Music &nbsp; / &nbsp; Gallery &nbsp; / &nbsp; Bookings</b></div></div></button><button data-project=0 class=floating><div class=wave></div>Explore DaBoy Kelo ↗</button></div></section>
+<section id=about><img src="/assets/indev-founder.webp" alt="Bayanda Prince Ntuli"><div><small>Meet Indev</small><p>I’m Bayanda Prince Ntuli, founder of Indev Technologies. We work with artists and businesses across South Africa, from a DJ’s first booking page to the systems behind a delivery network.</p><button data-go=contact>Talk to me →</button></div></section>
+<section id=work><small>Selected projects</small><h2>Explore our work.</h2><div class=tabs id=projects></div><div id=story></div></section>
+<section id=services><h2>What can we build?</h2><details open><summary>Websites &amp; online stores</summary><p>Start with a single page, build a catalogue or take bookings. Choose your look, test it on mobile and compare costs.</p><button class=pill data-build>Start designing →</button></details><details><summary>Custom software &amp; data</summary><p>Connect your stock, orders and reporting. We design databases, integrate systems and build dashboards around your workflow.</p><button class=pill data-build=6>Configure a system →</button></details><details><summary>Social media &amp; brand design</summary><p>Promotional reels from R350, visual identities, page setup and ongoing content planning. Add a reel to your build or get in touch for a standalone campaign.</p><button class=pill data-go=contact>Discuss a campaign →</button></details></section>
+<section id=contact><h2>Tell us what you need.</h2><p>For a free consultation, share what you want to build, who it’s for and your ideal launch date.</p><a href="mailto:hello@indevtech.co.za">Email hello@indevtech.co.za ↗</a> &nbsp; <button id=consult class=chip>Free consultation</button> &nbsp; <button data-go=home>Back to top ↑</button></section></div>
+<div id=builder hidden><div class=bar><button id=exitStudio>← Studio</button><div class=steps></div><button id=reset>Start over</button></div>
+<div class=layout><div class=left><div class=spread><small>Concept preview</small><div class=flex><button class=chip data-view=0>Desktop</button><button class=chip data-view=1>Mobile</button></div></div><div class=mock><div class=screen><div class=spread><b id=brandName></b><span id=miniNav></span></div><div class=art></div><h3 id=headline></h3><div class=action></div><footer></footer></div></div></div>
+<div class=right><div id=options></div><div id=status role=status></div></div></div>
+<div class="foot spread"><div aria-live=polite><strong id=total></strong><span id=monthly></span></div><div class=flex><button id=prev aria-label="Previous step" class=circle>←</button><button class=pill id=next></button></div></div></div>
+<script defer src="/measurement.js"></script><script type=module>
+import {plans,extras,hosts,care,specs,festive,rand,price} from '/pricing.mjs'
+const $=s=>document.querySelector(s),all=s=>[...document.querySelectorAll(s)],reduce=matchMedia('(prefers-reduced-motion: reduce)').matches
+const stories=[
+['DaBoy Kelo','Artist website','From a first listen to a booking','Fans can browse releases and photos while promoters find the booking details in the same place.','<div class=cover><div><label>ARTIST PORTFOLIO</label><strong>DaBoy<br>Kelo</strong><b>Discography &nbsp; / &nbsp; Bookings</b></div></div>',0,'Visit artist website ↗','https://daboykelo.co.za'],
+['Movanta','Logistics platform','One vehicle, three deliveries','Movanta combines compatible shipments, splits delivery costs and lets customers follow their orders. The route illustrates a shared trip.','<svg viewBox="0 0 600 400"><defs><pattern id="grid" width="48" height="48" patternUnits="userSpaceOnUse"><path d="M48 0H0V48" stroke="#263555" fill="none"/></pattern></defs><rect width="600" height="400" fill="url(#grid)"/><path d="M60 240 Q160 240 160 160 T270 100 L390 100 Q460 100 460 180 T550 260" fill="none" stroke="#78abff" stroke-width="6"/><g fill="#fff"><circle cx="60" cy="240" r="8"/><circle cx="270" cy="100" r="8"/><circle cx="460" cy="180" r="8"/><circle cx="550" cy="260" r="8"/><text x="40" y="280">Isipingo</text><text x="242" y="70">Store 01</text><text x="475" y="172">Store 02</text><text x="500" y="300">Store 03</text><text x="38" y="365" font-size="32">Movanta Logistics</text></g><circle class="truck" r="13" fill="#56edbe"/></svg>',6,'Explore Movanta ↗','https://indevtech.co.za/movanta/'],
+['Autriva','Automotive marketplace','Find a part across suppliers','A marketplace for motorists, workshops and parts sellers. Buyers can request a part, while vendors manage listings and track payouts.','<div class=auto><img alt="Autriva" src="/assets/autriva-mark.webp"><div>Search for a part &nbsp; · &nbsp; Polo Vivo oil filter &nbsp; →</div></div>',7,'Visit Autriva ↗','https://autriva.co.za']]
+$('.wave').innerHTML=Array.from({length:32},(_,i)=>'<i style="height:'+(20+75*Math.abs(Math.sin(i*2.4)))+'%;animation-delay:-'+i*.11+'s"></i>').join('')
+function project(i){
+ $('#projects').innerHTML=stories.map(([name],k)=>'<button class="chip '+(i===k?'on':'')+'" aria-pressed="'+(i===k)+'" data-story="'+k+'">'+name+'</button>').join('')
+ const [name,type,title,body,art,plan,link,url]=stories[i]
+ $('#story').innerHTML='<div class="case fade"><div class=visual>'+art+'</div><div><small>'+type+'</small><h3>'+title+'</h3><p>'+body+'</p><button class=pill data-build="'+plan+'">Try a similar build →</button><br><a href="'+url+'">'+link+'</a></div></div>'
 }
-panels.slice(0,4).forEach((p,i)=>{
- p.querySelector('h2').tabIndex=-1
- tabs[i].onclick=()=>go(i)
-})
-$('next').onclick=()=>go(data.plan===9?3:step+1)
-$('previous').onclick=()=>go(data.plan===9?0:step-1)
-document.querySelector('.cta').onclick=e=>{e.preventDefault();go(3)}
-const groups=[...$('extras').children]
-function filter(){
- const term=$('find').value.trim().toLowerCase()
- groups.forEach((g,j)=>{
- const rows=[...g.querySelectorAll('label')]
- rows.forEach(r=>r.hidden=!r.textContent.toLowerCase().includes(term))
- g.hidden=rows.every(r=>r.hidden)
- if(term||document.activeElement===$('find'))g.open=!!term||j===0
- })
- $('empty').hidden=groups.some(g=>!g.hidden)
+project(0)
+function menu(open){$('nav').classList.toggle('show',open);$('#menu').textContent=open?'Close':'Menu';$('#menu').setAttribute('aria-expanded',open)}
+$('#menu').onclick=()=>menu(!$('nav').classList.contains('show'))
+function go(id){menu(false);$('#'+id).scrollIntoView({behavior:reduce?'instant':'smooth'})}
+let step=0,phone=false,brand='',style=0,color=0,title='',origin=0,config
+const blank=(plan=0)=>({plan,add:[],host:0,maintenance:0,pages:0,copy:0,settings:Object.keys(specs).map(()=>0)})
+config=blank()
+const steps=['Product','Design','Features','Support','Review'],colors=['#2857df','#087862','#b53831','#743acb','#252635'],looks=['Modern','Editorial','Midnight']
+const demos=[['Aster','Your story starts here.','Get in touch','About · Contact','✳'],['Forma','Spaces worth living in.','Our projects','Studio · Work · Contact','◒'],['Journal','New ideas, every week.','Read the latest','Stories · Archive','✦'],['Atelier','The new collection.','Shop now','Shop · Cart (0)','◩'],['Studio 01','Find your next session.','Book a session','Schedule · Sign in','18'],['Client Hub','Welcome back.','Sign in','Documents · Support','◎'],['Flow','Your workspace.','Open dashboard','Tasks · Reports','▥'],['Market','Discover local sellers.','Browse products','Vendors · Cart (0)','✳'],['Atlas','Operations overview.','View branches','Reports · Teams','▤']]
+function preview(){
+ const [name,hero,action,nav,icon]=demos[config.plan]||['Consultation','Let’s talk.','Get in touch','Indev Technologies',''],screen=$('.screen')
+ const css={'--accent':colors[color],'--paper':['#fff','#f8f0e5','#0c1221'][style],'--ink':style===2?'white':'#10141b','--radius':['3cqw','0','7cqw'][style],'--face':style===1?'Georgia,serif':'Arial,sans-serif'}
+ for(let key in css)screen.style.setProperty(key,css[key])
+ $('#brandName').textContent=brand||name;$('#headline').textContent=title||hero;$('#miniNav').textContent=nav;const motifs=[
+'<path d="M50 10V90M10 50H90M22 22L78 78M22 78L78 22" stroke-width="11"/>',
+'<path d="M15 86V36L55 12L85 34V86ZM55 12V86M27 86V46L43 36V86M65 45H75M65 57H75"/>',
+'<path d="M16 20H84V80H16ZM26 34H74M26 47H46V67H26ZM55 48H74M55 58H74M55 67H74"/>',
+'<path d="M16 29L36 18Q50 37 64 18L84 29L76 46L67 42V83H33V42L24 46Z" fill="#fff" fill-opacity=".35"/><path d="M44 45H56"/>',
+'<rect x="15" y="21" width="70" height="62" rx="9"/><path d="M15 38H85M33 15V27M67 15V27M36 59L46 68L64 49"/>',
+'<circle cx="50" cy="33" r="15"/><path d="M20 80Q20 54 50 54T80 80Z"/>',
+'<path d="M18 20H82V80H18ZM18 35H82M36 35V80M45 48H74M45 58H68M45 68H57"/>',
+'<path d="M13 40L22 19H78L87 40Q78 55 68 40Q59 55 50 40Q41 55 32 40Q22 55 13 40ZM20 49V81H80V49M42 81V59H58V81"/>',
+'<path d="M20 75V55M40 75V40M60 75V50M80 75V25" stroke-width="11"/>']
+ $('.art').innerHTML='<svg width="82%" viewBox="0 0 100 100" stroke="white" stroke-width="3" stroke-linejoin="round" fill="none">'+(motifs[config.plan]||motifs[0])+'</svg>';$('.action').textContent=action
+ $('footer').textContent=config.add.length?config.add.map(i=>extras[i][0]).join(' · '):['About  /  Get in touch','Featured work','Latest stories','New arrivals   ·   Bestsellers','Available times','Your documents','Recent activity','Featured sellers','Monthly reports'][config.plan]
+ $('.mock').classList.toggle('phone',phone);all('[data-view]').forEach((el,i)=>el.classList.toggle('darkchip',i===+phone))
+ const q=price(config);$('#total').textContent=q.upfront+' once-off';$('#monthly').textContent='Monthly · '+q.monthly
 }
-groups[0].open=true
-$('find').oninput=filter
-$('clear').onclick=()=>{picks.clear();$('pages').value=$('copy').value=0;refresh()}
-function refresh(){
- const plan=+document.querySelector('[name=plan]:checked').value,free=plan===9
- tabs[1].hidden=tabs[2].hidden=free
- $('next').textContent=free?'Continue to enquiry →':['Customise features →','Choose hosting →','Review & request →',''][step]
- const inc=plans[plan][3], chosen=new Set(inc), names=ids=>ids.map(i=>extras[i][0]).join(', ')
- const cost=i=>sale&&plan===0&&i===24?250:sale&&extras[i][2]||extras[i][1]
- for(const i of picks)if(!free&&!inc.includes(i)){
- chosen.add(i)
- for(const d of deps[i]||[])chosen.add(d)
- }
- const add=[...chosen].filter(i=>!inc.includes(i))
- $('remove').replaceChildren()
- extras.forEach(([name],i)=>{
- const x=$('x'+i),included=inc.includes(i),required=add.filter(j=>picks.has(j)&&deps[j]?.includes(i))
- x.checked=chosen.has(i)
- x.disabled=included||required.length>0
- const more=(deps[i]||[]).filter(j=>!chosen.has(j))
- $('c'+i).textContent=included?'Included':(x.checked?'':'+')+rand(cost(i)+more.reduce((a,j)=>a+cost(j),0))
- let hint=x.parentNode.querySelector('small')
- if(!hint){hint=document.createElement('small');x.parentNode.append(hint)}
- hint.textContent=included?'In your package':required.length?'Required by '+names(required):more.length?'Includes '+names(more):i===20?'Create a new logo. Placing your existing logo is included.':i===2?'Chat with a person':i===5?'Automated replies':i===11?'Custom reports beyond standard summaries':''
- if(!free&&picks.has(i)&&!included){
- const btn=document.createElement('button')
- btn.textContent='× Remove '+name+(required.length?' as a separate choice':'')
- btn.onclick=()=>{picks.delete(i);refresh()}
- $('remove').append(btn)
- }
- })
- const dynamic=plan>=2||add.some(i=>i>=6&&i<=19||i>=25||i===3)
- const host=$('host'), db=$('specs').querySelector('select')
- host.options[1].disabled=dynamic
- host.options[2].disabled=plan>=6
- db.options[1].disabled=dynamic
- let changed=false
- for(const s of [host,db])if(s.selectedOptions[0].disabled){s.selectedIndex=0;changed=true}
- const staticSite=host.value==='1'
- for(const s of document.querySelectorAll('#specs select')){
- s.disabled=staticSite
- if(staticSite&&s.selectedIndex){s.selectedIndex=0;changed=true}
- }
- $('why').textContent=(changed?'Incompatible settings reset to recommended. ':'')+(free?'':staticSite?'Static hosting has no server configuration.':dynamic?'This project needs data storage and a backend. '+(plan>=6?'Static and shared hosting are unavailable.':'Static hosting is unavailable.'):'')
- const num=id=>free?0:Math.max(0,Math.min(50,Math.floor(+$(id).value||0)))
- data={plan,add,host:num('host'),maintenance:num('care'),pages:num('pages'),copy:num('copy'),settings:Array.from(document.querySelectorAll('#specs select'),s=>free?0:+s.value)}
- q=price(data,sale)
- $('totals').innerHTML=free?'<strong>Free consultation</strong>':'<br>Once-off from<br><strong>'+q.upfront+'</strong><br>Monthly '+(q.monthly==='On request'?'on request':'from '+q.monthly)
- $('bar').textContent=free?'Free consultation':q.upfront+' · '+q.monthly+(q.monthly==='On request'?'':'/mo')
- $('rows').innerText=q.rows.join('\n');$('note').textContent=q.note
- $('review').innerText=q.text
- $('current').innerText=plans[plan][0]+' · '+add.length+' paid extras'
- $('status').replaceChildren()
- $('help').textContent=free&&online?'We’ll contact you to discuss your project.':online?'We’ll email an itemised estimate and review your scope before confirming a final price.':'Send the draft in your email app.';
- $('send').textContent=online?(free?'Request consultation':'Email my quotation'):'Open my email app ↗'
+const choice=(k,i,name,value,desc,on)=>'<button class="choice '+(on?'on':'')+'" data-'+k+'="'+i+'" aria-pressed="'+on+'"><b>'+(on?'✓ ':'')+name+'</b><em>'+value+'</em>'+(desc?'<span>'+desc+'</span>':'')+'</button>'
+const select=(id,name,arr,current)=>'<label for="'+id+'">'+name+'</label><select id="'+id+'">'+arr.map((a,i)=>'<option value="'+i+'" '+(i===current?'selected':'')+'>'+a+'</option>').join('')+'</select>'
+function brief(){return ['Indev Technologies · Project estimate','Brand — '+(brand||'To discuss'),'Headline — '+(title||'To discuss'),looks[style]+' · '+colors[color],price(config).text].join('\n')}
+const benefits=['Launch a single campaign or promote one service.','Give each service its own page and capture enquiries.','Let staff publish updates without a developer.','Sell directly with stock, cart and payments.','Turn available times into confirmed appointments.','Give customers secure access to their records.','Replace manual processes with a tailored workflow.','Let multiple sellers trade and manage commissions.','Coordinate branches with shared controls and audit trails.']
+function base(i){return festive()&&plans[i][4]||plans[i][1]}
+let compareWith=1
+function compare(){
+ const a=config.plan,b=compareWith
+ const cols=[a,b].map(i=>'<div><b>'+plans[i][0]+'</b><strong>'+rand(base(i))+'</strong><p>'+plans[i][2]+'</p></div>').join('')
+ const features=[...new Set([...plans[a][3],...plans[b][3]])]
+ const delta=base(b)-base(a)
+ return '<p>Each package has its own scope. Features marked Extra are optional. Both include mobile layout, brand styling and basic SEO.</p><div class=compare>'+cols+'</div>'+features.map(i=>'<div class=line>'+extras[i][0]+'<div class=compare>'+[a,b].map(k=>'<b>'+(plans[k][3].includes(i)?'Included':'Extra '+rand(extras[i][1]))+'</b>').join('')+'</div></div>').join('')+'<p>'+plans[b][0]+' costs '+rand(Math.abs(delta))+(delta>0?' more':' less')+' before extras. '+benefits[b]+'</p><button class=chip data-plan="'+b+'">Choose '+plans[b][0]+'</button>'
 }
-document.addEventListener('input',e=>{
- const x=e.target
- if(x.closest('#extras')){const i=+x.id.slice(1);if(x.checked)picks.add(i);else picks.delete(i)}
- if(!x.closest('form')&&x!==$('find'))refresh()
-})
-for(const id of ['pages','copy'])$(id).onchange=()=>{$(id).value=data[id]}
-refresh();go(0);window.scrollTo(0,0)
-$('print').onclick=e=>{e.preventDefault();window.print()}
-function mode(){
- $('send').textContent=online?(data.plan===9?'Request consultation':'Email my quotation'):'Open my email app ↗'
- $('help').textContent=online?'We’ll email an itemised estimate and review your scope before confirming a final price.':'Your selections will open as a draft. Tap Send in your email app or contact ntulib203@gmail.com.'
+function required(add){
+ const a=new Set(add)
+ if(a.has(18))a.add(17)
+ if([8,17,19].some(i=>a.has(i)))a.add(6)
+ if(a.has(16))a.add(12)
+ return [...a]
 }
-mode()
-fetch('/api/quote').then(r=>r.json()).then(r=>{online=r.ready===true;mode()}).catch(()=>{})
-const sector=new URLSearchParams(location.search).get('sector')
-if(['sme','artist','professional'].includes(sector)&&!form.elements.notes.value)form.elements.notes.value='Free consultation ('+sector+') – '
-form.onsubmit=async e=>{
- e.preventDefault()
- const fields=Object.fromEntries(new FormData(form))
- if(!online){location.href='mailto:ntulib203@gmail.com?subject=IndevTech%20quotation&body='+encodeURIComponent([fields.client,fields.email,fields.notes,q.text].join('\n'));return}
- $('send').disabled=true
- try{
- const r=await fetch('/api/quote',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({...fields,...data,attribution:window.imosCampaign,display:q.text})})
- if(!r.ok||!(await r.json()).ok)throw Error()
- try{window.imosEvent?.('generate_lead')}catch{}
- $('status').textContent='Quotation accepted for delivery to '+fields.email+'. Check your inbox and spam folder.'
- }catch{online=false;mode();$('status').textContent='Delivery could not be confirmed. Use the email option above or refresh to retry.'}
- finally{$('send').disabled=false}
-}
-</script></html>
+function render(move=true){
+ if(config.plan===9&&step!==4)config=blank()
+ const free=config.plan===9
+ $('.left').hidden=free;$('.steps').hidden=free;$('.foot').hidden=free;$('.layout').style.display=free?'block':''
+ $('.right').style.cssText=free?'max-width:750px;margin:auto;':''
 
+ $('.steps').innerHTML=steps.map((n,i)=>'<button class="'+(step===i?'on':'')+'" data-step="'+i+'">'+(i+1)+' '+n+'</button>').join('')
+ const c=config,sale=festive(),p=plans[c.plan],q=price(c)
+ let html='<small>Step '+(step+1)+' of 5</small><h2>'+['What are you building?','Make it yours.','Add what you need.','After launch.','Your build.'][step]+'</h2>'
+ if(step===0){
+ const planRow=i=>choice('plan',i,plans[i][0],rand(sale&&plans[i][4]||plans[i][1]),benefits[i]+' '+plans[i][2],i===c.plan)
+ if(compareWith===c.plan)compareWith=c.plan===0?1:0
+ html+='<details id=compare><summary>Compare packages side by side</summary><label for=against>'+p[0]+' compared with</label><select id=against>'+plans.slice(0,9).map(([name],i)=>i===c.plan?'':'<option value="'+i+'" '+(compareWith===i?'selected':'')+'>'+name+'</option>').join('')+'</select><div id=matrix>'+compare()+'</div></details>'
+ html+='<p>Pick a starting point. Brand styling, mobile layout and basic SEO are included.'+(sale?' R999 is the standard landing page price. The R2,499 business offer ends 31 December 2026.':'')+'</p>'+[0,1,3,4,2].map(planRow).join('')+'<details '+(c.plan>=5?'open':'')+'><summary>Portals, marketplaces &amp; systems</summary>'+[5,7,6,8].map(planRow).join('')+'</details><p>Switching products keeps your design and any compatible extras.</p>'
+ }
+ if(step===1)html+='<label for=name>Your brand</label><input id=name maxlength=38 placeholder="'+demos[c.plan][0]+'"><label for=title>Your headline</label><input id=title maxlength=64 placeholder="'+demos[c.plan][1]+'"><label>Accent colour</label><div class=flex>'+colors.map((a,i)=>'<button aria-label="'+['Blue','Green','Red','Purple','Graphite'][i]+'" class="swatch '+(color===i?'on':'')+'" style="background:'+a+'" data-color="'+i+'"></button>').join('')+'</div><label>Visual style</label>'+looks.map((n,i)=>choice('style',i,n,'Included',['Clean lines and soft corners','Warm tones and serif type','Dark canvas and bold contrasts'][i],style===i)).join('')+'<p>This is a concept. Your final design will use your own content and imagery.</p>'
+ if(step===2){
+ const selected=required([...c.add,...p[3]])
+ const extra=i=>{
+ const deps=required([i]).filter(k=>k!==i&&!selected.includes(k))
+ const amount=(sale&&i===24&&c.plan===0?250:sale&&extras[i][2]||extras[i][1])+deps.reduce((n,k)=>n+extras[k][1],0)
+ if(selected.includes(i)&&!c.add.includes(i))return '<div class=line>'+extras[i][0]+' · '+rand(amount)+' required by another selection</div>'
+ const detail=deps.length?'Includes required '+deps.map(k=>extras[k][0]).join(' and '):({0:'Collect details on your site instead of sending visitors to WhatsApp.',1:'Connect a mailing list for repeat visits.',3:'Add appointment scheduling to this site.',14:'Connect checkout to a delivery provider.',20:'A new logo, beyond applying your existing branding.',24:'A short promotional video for social media.'})[i]||''
+ return choice('add',i,extras[i][0],rand(amount),detail,c.add.includes(i))
+ }
+ const available=extras.map((_,i)=>i).filter(i=>!p[3].includes(i)),hot=[...new Set([...(c.plan===3||c.plan===7?[14,19,16]:c.plan>=5?[11,25,26]:[0,3,1]),20,24])].filter(i=>available.includes(i))
+ html+='<div class=bundle><b>Included in '+p[0]+' · '+rand(base(c.plan))+'</b><ul><li>'+p[2]+'</li><li>Brand styling, mobile layout and basic SEO</li>'+p[3].map(i=>'<li>'+extras[i][0]+'</li>').join('')+'</ul></div><b>Optional extras</b><p>Choose only what you need. No extras are required.'+(c.plan===0?' Four extra pages alone cost R1,800. Compare the business website if you need multiple pages.':'')+'</p>'+hot.map(extra).join('')+'<details id=more><summary>All other features</summary><p>Required features are added to the estimate automatically.</p>'+available.filter(i=>!hot.includes(i)).map(extra).join('')+'</details>'+['pages','copy'].map((k,i)=>select(k,['Extra pages · R450 each','Pages of copywriting · R350 each'][i],Array.from({length:51},(_,j)=>j),c[k])).join('')
+ }
+ if(step===3){
+ html+='<p>Choose hosting and ongoing edits separately. If you’re unsure, leave hosting for us to recommend.</p>'+[hosts,care].map((arr,i)=>select(['host','maintenance'][i],['Hosting','Monthly maintenance'][i],arr.map(([n,v])=>n+' · '+(v===null?'Quote required':rand(v)+'/mo')),i?c.maintenance:c.host)).join('')+'<details id=advanced><summary>Technical preferences (optional)</summary><p>Custom infrastructure requires a separate hosting quote.</p>'+Object.entries(specs).map(([k,a],i)=>select('s'+i,k,a,c.settings[i])).join('')+'</details><p id=hostNote></p>'
+ }
+ if(step===4)html+='<p id=summaryBrand></p>'+q.rows.map(r=>'<div class=line>'+r+'</div>').join('')+'<p>'+q.note+'</p><button class=chip id=copyBrief>Copy estimate</button> <button class=chip id=saveBrief>Save as text</button><form id=request><h3>Get your estimate</h3><label>Name or business<input required maxlength=80 name=client autocomplete=name></label><label>Email<input required type=email maxlength=150 name=email autocomplete=email></label><label>Goals or deadline (optional)</label><textarea name=notes maxlength=350 rows=3></textarea><label><input required type=checkbox> I agree to IndevTech using my details to quote and follow up on this project.</label><p>Asterion Holdings (Pty) Ltd uses Cloudflare and Brevo to process this request. No marketing subscription. Privacy enquiries go to hello@indevtech.co.za.</p><button type=submit class=pill>Email my estimate</button></form><p>For a manual quote, email <a href="mailto:quotes@indevtech.co.za">quotes@indevtech.co.za</a>.</p>'
+ const box=$('#options');box.innerHTML=html;$('#status').textContent=''
+ if(step===1){$('#name').value=brand;$('#title').value=title}
+ if(step===3)hostNote()
+ if(step===4)$('#summaryBrand').textContent=(brand||'Your brand')+' · '+looks[style]+' · '+colors[color]+(title?' · '+title:'')
+ $('#prev').hidden=step===0;$('#next').textContent=step===4?'Get quote':'Next →';preview()
+ if(free){
+ const form=$('#request');box.replaceChildren(form);form.querySelector('h3').textContent='Free consultation';form.querySelector('button').textContent='Request a consultation'
+ form.elements.notes.value=['sme','artist','professional'].includes(params.get('sector'))?'Consultation for '+params.get('sector')+' — ':''
+}
+if(move){window.scrollTo(0,0);box.classList.remove('fade');void box.offsetWidth;box.classList.add('fade')}
+}
+function hostNote(){$('#hostNote').textContent=price(config).rows.some(r=>r.includes('Quote required'))?'Hosting needs a separate quote and is excluded from the monthly total.':'Hosting and maintenance are included in the monthly total.'}
+function switchPlan(n){if(config.plan!==n){config.plan=n;config.add=config.add.filter(i=>!plans[n][3].includes(i))}}
+function openBuilder(n){window.imosEvent?.("quote_click");origin=scrollY;menu(false);if(n!=='')switchPlan(+n);$('#studio').hidden=true;$('#builder').hidden=false;step=0;render()}
+function closeBuilder(){if(config.plan===9)config=blank();if(location.pathname.startsWith("/build"))history.replaceState(null,"","/");$('#studio').hidden=false;$('#builder').hidden=true;scrollTo(0,origin)}
+$('#exitStudio').onclick=closeBuilder
+$('#reset').onclick=()=>{config=blank();brand=title='';step=style=color=0;phone=false;render()}
+$('#prev').onclick=()=>{step--;render()}
+$('#next').onclick=()=>{if(step<4){step++;render()}else $('#request').scrollIntoView({block:'center',behavior:reduce?'instant':'smooth'})}
+document.addEventListener('submit',async e=>{
+ if(e.target.id!=='request')return
+ e.preventDefault()
+ const form=e.target,btn=form.querySelector('button'),status=$('#status')
+ if(btn.disabled)return
+ const fields=Object.fromEntries(new FormData(form))
+ if(config.plan!==9)fields.notes=[brand,title,looks[style],colors[color],fields.notes].join(' · ')
+ btn.disabled=true;status.textContent='Requesting your estimate…'
+ try{
+ const response=await fetch('/api/quote',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({...fields,...config,display:price(config).text,attribution:window.imosCampaign})})
+ if(!response.ok||!(await response.json()).ok)throw Error()
+ status.textContent=(config.plan===9?'Consultation confirmation sent to ':'Estimate accepted for delivery to ')+fields.email+'. Check your inbox and spam folder.'
+ btn.textContent='Requested';window.imosEvent?.('generate_lead')
+ }catch{status.textContent='Delivery could not be confirmed. Save your estimate and email quotes@indevtech.co.za.';btn.disabled=false}
+ status.scrollIntoView({block:'center'})
+})
+function consult(){
+ openBuilder('');config=blank(9);step=4;render()
+}
+$('#consult').onclick=consult
+const params=new URLSearchParams(location.search)
+if(location.pathname.startsWith('/build')||location.hash==='#pricing'){
+ const n=Number(params.get('plan'))
+ if(n===9){consult()}
+ else openBuilder(Number.isInteger(n)&&n>=0&&n<9?String(n):'0')
+}
+$('#options').oninput=e=>{if(e.target.id==='name')brand=e.target.value;if(e.target.id==='title')title=e.target.value;preview()}
+$('#options').onchange=e=>{const el=e.target;if(el.id==='against'){compareWith=+el.value;$('#matrix').innerHTML=compare();return}if(el.tagName!=='SELECT')return;if(/^s\d+$/.test(el.id))config.settings[+el.id.slice(1)]=+el.value;else config[el.id]=+el.value;preview();if(step===3)hostNote()}
+document.addEventListener('click',async e=>{
+ const b=e.target.closest('button');if(!b)return
+ const d=b.dataset
+ if('go'in d)go(d.go)
+ if('story'in d)project(+d.story)
+ if('project'in d){project(+d.project);go('work')}
+ if('build'in d)openBuilder(d.build)
+ if('view'in d){phone=!!+d.view;preview()}
+ if('step'in d){step=+d.step;render()}
+ if('plan'in d){const prev=config.plan;switchPlan(+d.plan);compareWith=prev;render(false);if(b.closest('#matrix'))scrollTo(0,0)}
+ if('style'in d||'color'in d){if('style'in d)style=+d.style;else color=+d.color;render(false)}
+ if('add'in d){
+ const i=+d.add,arr=config.add
+ config.add=arr.includes(i)?arr.filter(k=>k!==i):[...arr,i]
+ const wasOpen=$('#more').open
+ render(false);$('#more').open=wasOpen
+ }
+ if(b.id==='copyBrief'){try{await navigator.clipboard.writeText(brief());$('#status').textContent='Estimate copied.'}catch{$('#status').innerHTML='<textarea aria-label="Estimate" readonly rows="8" style="width:100%"></textarea>';$('#status textarea').value=brief();$('#status textarea').select()}}
+ if(b.id==='saveBrief'){const a=document.createElement('a');a.download='Indev-estimate.txt';a.href=URL.createObjectURL(new Blob([brief()],{type:'text/plain'}));a.click();setTimeout(()=>URL.revokeObjectURL(a.href),3000)}
+})
+document.onkeydown=e=>{if(e.key==='Escape'){if(!$('#builder').hidden)closeBuilder();else menu(false)}}
+window.addEventListener('scroll',()=>{if($('#studio').hidden)return;let id='home';for(let s of all('#studio section'))if(s.getBoundingClientRect().top<innerHeight*.35)id=s.id;if(innerHeight+scrollY>=document.body.scrollHeight-2)id='contact';all('nav button').forEach(b=>b.classList.toggle('on',b.dataset.go===id))},{passive:true})
+</script></html>

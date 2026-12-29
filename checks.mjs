@@ -3,7 +3,7 @@ import worker from './quote-worker.mjs'
 import assert from 'node:assert/strict'
 const d={plan:0,add:[24],pages:0,copy:0,settings:Array(9).fill(0),host:3,maintenance:2,client:'Demo',notes:'Test',email:'demo@example.com'}
 assert.equal(price(d,true).upfront,'R1,249')
-assert.equal(price(d,false).upfront,'R1,850')
+assert.equal(price(d,false).upfront,'R1,349')
 assert.equal(price(d).monthly,'R898')
 assert.equal(festive(Date.parse('2026-12-31T22:00Z')),false)
 for(let i=0;i<plans.length;i++)assert.deepEqual(price({...d,plan:i,add:plans[i][3]}),price({...d,plan:i,add:[]}))
